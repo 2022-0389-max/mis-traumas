@@ -1,0 +1,66 @@
+using System;
+using System.Collections.Generic;
+
+// . ABSTRACCIÓN: Definimos un contrato básico
+abstract class Empleado
+{
+    // . ENCAPSULAMIENTO: Campo privado protegido por una propiedad
+    private string _nombre;
+    public string Nombre
+    {
+        get { return _nombre; }
+        set { _nombre = value; }
+    }
+
+    public Empleado(string nombre)
+    {
+        Nombre = nombre;
+    }
+
+    // Método que cada hijo debe implementar a su modo
+    public abstract void Trabajar();
+}
+
+// . HERENCIA: El Desarrollador "es un" Empleado
+class Desarrollador : Empleado
+{
+    public Desarrollador(string nombre) : base(nombre) { }
+
+    // . POLIMORFISMO: Comportamiento específico
+    public override void Trabajar()
+    {
+        Console.WriteLine($"{Nombre} está escribiendo código en C#.");
+    }
+}
+
+class Disenador : Empleado
+{
+    public Disenador(string nombre) : base(nombre) { }
+
+    public override void Trabajar()
+    {
+        Console.WriteLine($"{Nombre} está creando prototipos en Canva.");
+    }
+}
+
+// PROGRAMA PRINCIPAL
+class Program
+{
+    static void Main()
+    {
+        // Creamos una lista de tipo 'Empleado' (Abstracción)
+        List<Empleado> equipo = new List<Empleado>();
+
+        equipo.Add(new Desarrollador("Andrés"));
+        equipo.Add(new Disenador("Ariani"));
+
+        Console.WriteLine("--- Reporte de Actividades ---");
+
+        foreach (var persona in equipo)
+        {
+            // POLIMORFISMO en acción: 
+            // Tratamos a todos como 'Empleado', pero cada uno sabe qué hacer.
+            persona.Trabajar();
+        }
+    }
+}
